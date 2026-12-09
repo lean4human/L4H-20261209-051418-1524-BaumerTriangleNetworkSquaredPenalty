@@ -24,6 +24,30 @@
           "value": "该界会量化经典三角模型在给定平方偏差下能达到的三方输出全相同概率。理想的 Elegant Joint Measurement 分布的平方惩罚为零，三方输出全相同的概率为 25/64，因此该界可将其与经典三角局域分布区分开。"
         }
       },
+      "review": {
+        "boundary_cases": "The endpoints have zero source mass, response coordinates can vanish, and zero joint masses still contribute to the type means. Every attained type has a positive denominator and the score may equal the threshold.",
+        "correspondence": {
+          "conclusion": "For every such joint law the diagonal mass less the squared penalty scaled by the exact printed coefficient 5211/1000 is at most 316/1000.",
+          "correspondence": "Fin 4 relabels the paper’s outcome set, restricted product volume supplies the independent sources, and the cardinality of the distinct labels determines the type used in each squared deviation.",
+          "definitions": "Section II.A.1, Eq. (1) gives the triangle factorization, §II.C, Eq. (3) gives the all-equal event, and §IV.B on pp. 6–7 defines the equality types, their means and Δₗ.",
+          "hypotheses": "Each party has four outcomes and a measurable conditional probability vector based on its two incident sources. Three independent uniform unit-interval sources produce the joint law.",
+          "reviewer": "site-review-sV8gAhC_yB18BdlhhTEPJswukxVs0DnBcmuPKS-bIiA",
+          "scope": "This freezes the literal printed instance of arXiv v1 Eq. (10). Both symmetric and asymmetric local laws are quantified. Eq. (9), the fully symmetric existence and extremum questions, and the EJM noise questions have separate conclusions.",
+          "source_statement": "In arXiv:2405.08939v1, §IV.B, p. 7, Eq. (10) conjectures the squared-penalty upper bound for all local models and presents the displayed constants as numerical approximations."
+        },
+        "dependencies": "Mathlib.MeasureTheory.Integral.Prod supplies the real product integral. The Lean file defines all mathematical predicates and has no dependency on a TrureTuring certificate.",
+        "domains": "The real array has 64 entries, one for each ordered triple of four labels. Each response coordinate extends to ℝ² and is integrated on the appropriate two legs of the unit cube.",
+        "evidence": {
+          "audit_sha256": "38c5ff7f5c1832d8348cd3be34d505097bf3a444633f193ddcdb29df94e3f8b5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9dc836570ebd5e474394df8a40f95b147c9522273370a3499b1257db6592d9d9"
+        },
+        "nonvacuity": "Three constant uniform response kernels produce the uniform law with score 1/16. Three constant deterministic responses at the same label give diagonal mass one and penalty 3/4.",
+        "preparer": "site-publication-9e4a162e444f425cfc2899ae5ac30ddf88a61a67",
+        "reviewer": "site-review-sV8gAhC_yB18BdlhhTEPJswukxVs0DnBcmuPKS-bIiA",
+        "source_sha256": "b3d0535f514090b8212acef1df7d68c0a7b37ed14c7fa1e99f2b0d22c3306cdf",
+        "target_digest": "02fb9ea48148edc6bcd7f07f8751dee12d87f2b598d08343ba99e0b9f9008f6f"
+      },
       "source": {
         "authors": [
           "Elisa Bäumer",
@@ -38,7 +62,7 @@
         "revision": "9e4a162e444f425cfc2899ae5ac30ddf88a61a67",
         "sha256": "b3d0535f514090b8212acef1df7d68c0a7b37ed14c7fa1e99f2b0d22c3306cdf"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "02fb9ea48148edc6bcd7f07f8751dee12d87f2b598d08343ba99e0b9f9008f6f"
     }
   }

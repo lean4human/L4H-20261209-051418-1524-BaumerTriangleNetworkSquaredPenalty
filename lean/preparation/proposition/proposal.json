@@ -1,0 +1,103 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $\\Omega=\\{1,2,3,4\\}$ be the outcome set of each party. The three sources $\\alpha,\\beta,\\gamma$ are independent and uniform on $[0,1]$. A joint distribution is classical triangle-local if there exist jointly measurable conditional probability distributions $p_A(\\cdot\\mid\\beta,\\gamma)$, $p_B(\\cdot\\mid\\gamma,\\alpha)$ and $p_C(\\cdot\\mid\\alpha,\\beta)$ on $\\Omega$ such that for every ordered triple $(a,b,c)\\in\\Omega^3$,\n\n$$\np(a,b,c)=\\int_{[0,1]^3}p_A(a\\mid\\beta,\\gamma)\\,p_B(b\\mid\\gamma,\\alpha)\\,p_C(c\\mid\\alpha,\\beta)\\,d\\alpha\\,d\\beta\\,d\\gamma.\n$$\n\nEach conditional distribution has nonnegative entries summing to one at every pair of source values. The question allows both symmetric and asymmetric joint distributions.",
+      "id": "triangle-local-factorization",
+      "lean_fragment": "def isTriangleLocal (p : Fin 4 → Fin 4 → Fin 4 → ℝ) : Prop :=\n  ∃ pA pB pC : Fin 4 → ℝ → ℝ → ℝ,\n    (∀ a, Measurable (Function.uncurry (pA a))) ∧\n    (∀ b, Measurable (Function.uncurry (pB b))) ∧\n    (∀ c, Measurable (Function.uncurry (pC c))) ∧\n    (∀ a x y, 0 ≤ pA a x y) ∧ (∀ b x y, 0 ≤ pB b x y) ∧ (∀ c x y, 0 ≤ pC c x y) ∧\n    (∀ x y, ∑ a, pA a x y = 1) ∧ (∀ x y, ∑ b, pB b x y = 1) ∧\n    (∀ x y, ∑ c, pC c x y = 1) ∧\n    ∀ a b c, p a b c = ∫ t in Icc (0 : ℝ) 1 ×ˢ (Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1),\n      pA a t.2.1 t.2.2 * pB b t.2.2 t.1 * pC c t.1 t.2.1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $I_{111}, I_{112}, I_{123}$ be the sets of ordered triples containing exactly one, two and three distinct outcomes, with $4$, $36$ and $24$ triples, respectively. Write",
+      "id": "outcome-types",
+      "lean_fragment": "/-- Codes for the outcome types `111`, `112` and `123`. -/\ndef outcomeType (a b c : Fin 4) : ℕ := ({a, b, c} : Finset (Fin 4)).card\n\n/-- The set of ordered outcome triples of type `m`. -/\ndef outcomeTriples (m : ℕ) : Finset (Fin 4 × Fin 4 × Fin 4) :=\n  Finset.univ.filter fun t => outcomeType t.1 t.2.1 t.2.2 = m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "s_{111}(p)&=\\sum_{k\\in\\Omega}p(k,k,k),\\\\",
+      "id": "diagonal-mass",
+      "lean_fragment": "/-- The probability that all three parties have equal outcomes. -/\ndef s111 (p : Fin 4 → Fin 4 → Fin 4 → ℝ) : ℝ :=\n  ∑ k, p k k k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "M_X(p)&=\\frac{1}{|I_X|}\\sum_{(a,b,c)\\in I_X}p(a,b,c),\\\\\n\\Delta_2(p)&=\\sum_{X\\in\\{111,112,123\\}}\\ \\sum_{(a,b,c)\\in I_X}\\bigl(M_X(p)-p(a,b,c)\\bigr)^2.",
+      "id": "class-means-and-squares",
+      "lean_fragment": "/-- The mean probability within one outcome type. -/\nnoncomputable def typeMean (p : Fin 4 → Fin 4 → Fin 4 → ℝ) (m : ℕ) : ℝ :=\n  (∑ t ∈ outcomeTriples m, p t.1 t.2.1 t.2.2) / (outcomeTriples m).card\n\n/-- The squared deviation from the corresponding type mean, summed over all triples. -/\nnoncomputable def deltaL2 (p : Fin 4 → Fin 4 → Fin 4 → ℝ) : ℝ :=\n  ∑ a, ∑ b, ∑ c, (typeMean p (outcomeType a b c) - p a b c) ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does every classical triangle-local joint distribution $p(a,b,c)$ with four outcomes per party satisfy Eq. (10) of Bäumer et al.?\n\n$$\ns_{111}(p)-5.211\\,\\Delta_2(p)\\le 0.316.\n$$\n\nThe authors proposed the inequality approximately from LHV-Net estimates $w^\\ast\\approx 0.161$ and $\\delta_{w^\\ast}\\approx 0.012$. This question takes the printed decimals $5.211$ and $0.316$ as exact constants.",
+      "id": "universal-bound-and-printed-precision",
+      "lean_fragment": "/-- Bäumer et al., arXiv:2405.08939v1, Eq. (10) with the printed decimals\n`5.211` and `0.316` interpreted exactly. -/\ndef wishpool_target_prop : Prop :=\n  ∀ p, isTriangleLocal p → s111 p - 5211 / 1000 * deltaL2 p ≤ 316 / 1000",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9e4a162e444f425cfc2899ae5ac30ddf88a61a67",
+  "reading": {
+    "en": {
+      "contribution": "Determine whether the four-outcome triangle-local model always has diagonal mass minus 5.211 times the squared penalty at most 0.316, taking the printed decimals exactly. An affirmative answer separates the ideal EJM law, which has zero penalty and diagonal mass 25/64.",
+      "credit": "Elisa Bäumer, Victor Gitton, Tamás Kriváchy, Nicolas Gisin and Renato Renner proposed Eq. (10) from LHV-Net estimates in arXiv:2405.08939v1. They credited Wang et al. with experimental violations in the squared-penalty family over a range of weights. TrureTuring’s formal refutation addresses the absolute-value bound in Eq. (9).",
+      "motivation": "In classical triangle models, a high probability of all-equal outputs can come with pronounced asymmetry. The squared deviations measure the asymmetry within the three outcome types.",
+      "statement": "Does every classical triangle-local joint distribution $p(a,b,c)$ with four outcomes per party satisfy Eq. (10) of Bäumer et al.?\n\n$$\ns_{111}(p)-5.211\\,\\Delta_2(p)\\le 0.316.\n$$\n\nThe authors proposed the inequality approximately from LHV-Net estimates $w^\\ast\\approx 0.161$ and $\\delta_{w^\\ast}\\approx 0.012$. This question takes the printed decimals $5.211$ and $0.316$ as exact constants.",
+      "title": "Bäumer et al.’s squared-penalty Bell inequality for the triangle network"
+    },
+    "zh": {
+      "contribution": "判定所有四输出三角局域联合分布是否都满足三方输出全相同的概率减去 5.211 倍平方惩罚至多为 0.316，两个小数按印刷值精确解释。若上界成立，则可排除平方惩罚为零且全相同概率为 25/64 的理想 EJM 分布具有经典三角局域模型。",
+      "credit": "Elisa Bäumer、Victor Gitton、Tamás Kriváchy、Nicolas Gisin 和 Renato Renner 在 arXiv:2405.08939v1 中根据 LHV-Net 的数值估计提出式（10）。原文引述 Wang 等人的实验数据在一段权重范围内违反平方惩罚族。TrureTuring 的形式化否证适用于式（9）的绝对偏差上界。",
+      "motivation": "经典三角局域模型可以得到很高的三方输出全相同概率，同时呈现明显的非对称性。平方偏差刻画三类输出各自偏离其类均值的程度。",
+      "statement": "三角网络中每方有四种输出。任意经典三角局域联合分布 $p(a,b,c)$ 是否都满足 Bäumer 等人的式 (10)？\n\n$$\ns_{111}(p)-5.211\\,\\Delta_2(p)\\le 0.316.\n$$\n\n作者根据 LHV-Net 的数值估计 $w^\\ast\\approx 0.161$ 和 $\\delta_{w^\\ast}\\approx 0.012$ 提出了这一近似不等式。本题将原文印出的 $5.211$ 和 $0.316$ 作为精确常数。",
+      "title": "Bäumer 等人的三角网络平方惩罚 Bell 不等式"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-051418-1524-BaumerTriangleNetworkSquaredPenalty",
+  "review_scope": {
+    "boundary_cases": "The endpoints have zero source mass, response coordinates can vanish, and zero joint masses still contribute to the type means. Every attained type has a positive denominator and the score may equal the threshold.",
+    "correspondence": {
+      "conclusion": "For every such joint law the diagonal mass less the squared penalty scaled by the exact printed coefficient 5211/1000 is at most 316/1000.",
+      "correspondence": "Fin 4 relabels the paper’s outcome set, restricted product volume supplies the independent sources, and the cardinality of the distinct labels determines the type used in each squared deviation.",
+      "definitions": "Section II.A.1, Eq. (1) gives the triangle factorization, §II.C, Eq. (3) gives the all-equal event, and §IV.B on pp. 6–7 defines the equality types, their means and Δₗ.",
+      "hypotheses": "Each party has four outcomes and a measurable conditional probability vector based on its two incident sources. Three independent uniform unit-interval sources produce the joint law.",
+      "reviewer": "site-review-sV8gAhC_yB18BdlhhTEPJswukxVs0DnBcmuPKS-bIiA",
+      "scope": "This freezes the literal printed instance of arXiv v1 Eq. (10). Both symmetric and asymmetric local laws are quantified. Eq. (9), the fully symmetric existence and extremum questions, and the EJM noise questions have separate conclusions.",
+      "source_statement": "In arXiv:2405.08939v1, §IV.B, p. 7, Eq. (10) conjectures the squared-penalty upper bound for all local models and presents the displayed constants as numerical approximations."
+    },
+    "dependencies": "Mathlib.MeasureTheory.Integral.Prod supplies the real product integral. The Lean file defines all mathematical predicates and has no dependency on a TrureTuring certificate.",
+    "domains": "The real array has 64 entries, one for each ordered triple of four labels. Each response coordinate extends to ℝ² and is integrated on the appropriate two legs of the unit cube.",
+    "nonvacuity": "Three constant uniform response kernels produce the uniform law with score 1/16. Three constant deterministic responses at the same label give diagonal mass one and penalty 3/4.",
+    "preparer": "site-publication-9e4a162e444f425cfc2899ae5ac30ddf88a61a67",
+    "reviewer": "site-review-sV8gAhC_yB18BdlhhTEPJswukxVs0DnBcmuPKS-bIiA",
+    "source_sha256": "b3d0535f514090b8212acef1df7d68c0a7b37ed14c7fa1e99f2b0d22c3306cdf",
+    "target_digest": "02fb9ea48148edc6bcd7f07f8751dee12d87f2b598d08343ba99e0b9f9008f6f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Elisa Bäumer",
+      "Victor Gitton",
+      "Tamás Kriváchy",
+      "Nicolas Gisin",
+      "Renato Renner"
+    ],
+    "locator": "arXiv:2405.08939v1, §IV.B, p. 7, Eq. (10) and the sentence ending “should both hold for all local models.” The definition of Δ_l is on pp. 6–7.",
+    "path": "README.md",
+    "prior_credit": "Bäumer, Gitton, Kriváchy, Gisin and Renner proposed the squared-penalty bound using LHV-Net estimates and compared it with explicit local strategies in Appendix D.2. They cite Wang et al. for experimental violations in the squared-penalty family over a range of weights. TrureTuring formally refuted the related absolute-value inequality in Eq. (9). The same witness satisfies Eq. (10).",
+    "revision": "9e4a162e444f425cfc2899ae5ac30ddf88a61a67",
+    "sha256": "b3d0535f514090b8212acef1df7d68c0a7b37ed14c7fa1e99f2b0d22c3306cdf"
+  },
+  "source_digest": "b3d0535f514090b8212acef1df7d68c0a7b37ed14c7fa1e99f2b0d22c3306cdf",
+  "sources": {
+    "README.md": {
+      "sha256": "b3d0535f514090b8212acef1df7d68c0a7b37ed14c7fa1e99f2b0d22c3306cdf"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.MeasureTheory.Integral.Prod\n\nopen MeasureTheory Set\n\n/-- Triangle locality in Eq. (1). The input to the integral is\n`t = (α, (β, γ))`, with independent uniform sources on `[0, 1]`. -/\ndef isTriangleLocal (p : Fin 4 → Fin 4 → Fin 4 → ℝ) : Prop :=\n  ∃ pA pB pC : Fin 4 → ℝ → ℝ → ℝ,\n    (∀ a, Measurable (Function.uncurry (pA a))) ∧\n    (∀ b, Measurable (Function.uncurry (pB b))) ∧\n    (∀ c, Measurable (Function.uncurry (pC c))) ∧\n    (∀ a x y, 0 ≤ pA a x y) ∧ (∀ b x y, 0 ≤ pB b x y) ∧ (∀ c x y, 0 ≤ pC c x y) ∧\n    (∀ x y, ∑ a, pA a x y = 1) ∧ (∀ x y, ∑ b, pB b x y = 1) ∧\n    (∀ x y, ∑ c, pC c x y = 1) ∧\n    ∀ a b c, p a b c = ∫ t in Icc (0 : ℝ) 1 ×ˢ (Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1),\n      pA a t.2.1 t.2.2 * pB b t.2.2 t.1 * pC c t.1 t.2.1\n\n/-- Codes for the outcome types `111`, `112` and `123`. -/\ndef outcomeType (a b c : Fin 4) : ℕ := ({a, b, c} : Finset (Fin 4)).card\n\n/-- The set of ordered outcome triples of type `m`. -/\ndef outcomeTriples (m : ℕ) : Finset (Fin 4 × Fin 4 × Fin 4) :=\n  Finset.univ.filter fun t => outcomeType t.1 t.2.1 t.2.2 = m\n\n/-- The mean probability within one outcome type. -/\nnoncomputable def typeMean (p : Fin 4 → Fin 4 → Fin 4 → ℝ) (m : ℕ) : ℝ :=\n  (∑ t ∈ outcomeTriples m, p t.1 t.2.1 t.2.2) / (outcomeTriples m).card\n\n/-- The squared deviation from the corresponding type mean, summed over all triples. -/\nnoncomputable def deltaL2 (p : Fin 4 → Fin 4 → Fin 4 → ℝ) : ℝ :=\n  ∑ a, ∑ b, ∑ c, (typeMean p (outcomeType a b c) - p a b c) ^ 2\n\n/-- The probability that all three parties have equal outcomes. -/\ndef s111 (p : Fin 4 → Fin 4 → Fin 4 → ℝ) : ℝ :=\n  ∑ k, p k k k\n\n/-- Bäumer et al., arXiv:2405.08939v1, Eq. (10) with the printed decimals\n`5.211` and `0.316` interpreted exactly. -/\ndef wishpool_target_prop : Prop :=\n  ∀ p, isTriangleLocal p → s111 p - 5211 / 1000 * deltaL2 p ≤ 316 / 1000\n",
+    "state": "preparing",
+    "target_digest": "02fb9ea48148edc6bcd7f07f8751dee12d87f2b598d08343ba99e0b9f9008f6f"
+  },
+  "target_id": "proposition"
+}

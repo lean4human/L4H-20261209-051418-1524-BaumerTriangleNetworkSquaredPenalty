@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Kernels defined on the unit square extend to the real plane by coordinatewise clipping. The closed intervals include the endpoints, which have measure zero.",
+      "clause": "triangle-local-factorization",
+      "conclusion": "The integral gives each of the 64 joint masses. Boundedness and measurability give integrability, nonnegativity gives nonnegative masses, and multiplying the three kernel sums gives total mass one.",
+      "definitions": "Write t = (α,(β,γ)). The integrand uses the incident pairs (β,γ), (γ,α), and (α,β) for Alice, Bob and Charlie, respectively.",
+      "dependencies": "Mathlib supplies the product measure, restriction to the cube, joint measurability and the real integral. The factorization and kernel conditions are defined in the target.",
+      "hypotheses": "Each response coordinate is jointly measurable, nonnegative and part of a vector summing to one at each input. Product Lebesgue volume restricted to the unit cube is the three-source probability measure.",
+      "nonvacuity": "Set all three kernels identically to 1/4 at each label. The integral over the unit-volume cube gives the joint mass 1/64 at every triple.",
+      "quantifiers": "For each joint array there must exist three response kernels that work simultaneously for all ordered output triples.",
+      "scope_and_credit": "Equation (1) in §II.A.1 of the five authors’ arXiv v1 preprint supplies the class of local laws. Its stochastic response formulation permits symmetric and asymmetric laws.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Type codes 1, 2 and 3 exhaust the domain because every triple has between one and three distinct entries. Zero joint mass leaves the type unchanged.",
+      "clause": "outcome-types",
+      "conclusion": "The three class sizes are 4 for the diagonal, 4 × 3 × 3 = 36 for one repeated pair, and 4 × 3 × 2 = 24 for distinct labels.",
+      "definitions": "Taking the cardinality of the finite set of the three entries gives the type. Filtering the full Cartesian product selects the triples of that type.",
+      "dependencies": "Finset insertion removes duplicate labels, and filtering Finset.univ keeps ordered triples with the specified cardinality.",
+      "hypotheses": "All three outcome coordinates use Fin 4, which maps bijectively onto the shared paper labels 1 through 4.",
+      "nonvacuity": "The triples (0,0,0), (0,0,1), and (0,1,2) exhibit the three types, so each class has positive cardinality.",
+      "quantifiers": "Each ordered triple of four possible labels falls into exactly one class according to its number of distinct labels.",
+      "scope_and_credit": "Section IV.B of arXiv v1 gives the three type sizes. Section II.C explains the equality patterns from which those classes arise.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero diagonal entries contribute zero, and the formula still applies to a deterministic all-equal joint law with a single nonzero entry.",
+      "clause": "diagonal-mass",
+      "conclusion": "The sum gives s₁₁₁ for symmetric and asymmetric arrays. On symmetric arrays it specializes to four times the first diagonal mass.",
+      "definitions": "The event A = B = C is the disjoint union of the four diagonal triples. The Lean definition adds their joint masses.",
+      "dependencies": "Finite sums over Fin 4 compute the probability of the diagonal using only the joint array and the standard real operations.",
+      "hypotheses": "For a local law, kernel normalization makes the finite array a joint probability distribution, so the diagonal sum is an event probability.",
+      "nonvacuity": "The uniform local example has four diagonal masses equal to 1/64, giving s₁₁₁ = 1/16.",
+      "quantifiers": "The sum ranges over each of the four shared labels exactly once for every candidate joint law.",
+      "scope_and_credit": "Section II.C, Eq. (3) identifies s₁₁₁ with the all-equal event. The accompanying single-cell expression there uses full symmetry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A class with constant probabilities contributes zero, even when that constant is zero. A wholly symmetric array therefore has zero penalty.",
+      "clause": "class-means-and-squares",
+      "conclusion": "Partitioning the three nested finite sums by equality type gives exactly the sum of the three squared-deviation penalties in §IV.B.",
+      "definitions": "The class sum is divided by the class cardinality and the real deviation from this mean is squared. For a real deviation d, |d|² = d².",
+      "dependencies": "The real mean uses the natural cardinality coerced to ℝ. Finite sums and real powers compute the penalty directly from the array.",
+      "hypotheses": "The only class codes used by deltaL2 are 1, 2 and 3. Their positive cardinalities ensure that the mean always uses a nonzero denominator.",
+      "nonvacuity": "In a local law where all parties always output label 0, the diagonal contains one mass of one and three zeros, yielding penalty 3/4.",
+      "quantifiers": "The mean sums joint masses over the selected class. The penalty sums over all 64 triples and evaluates the mean of each triple’s own class.",
+      "scope_and_credit": "The paper defines Δₗ for l ∈ {1,2} in §IV.B. The square here is the l = 2 choice associated with the five authors’ Eq. (10).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality at the printed threshold satisfies the inequality. When the penalty vanishes, the same statement tests diagonal mass against 316/1000.",
+      "clause": "universal-bound-and-printed-precision",
+      "conclusion": "The weak inequality uses the exact real rationals 5211/1000 and 316/1000. Its negation requires a local law with score strictly greater than 316/1000.",
+      "definitions": "The tested score is diagonal mass minus the printed coefficient times the sum of squared deviations from the three type means.",
+      "dependencies": "The frozen proposition uses its own locality, diagonal mass and penalty definitions. Lean infers real division for both rational literals.",
+      "hypotheses": "The implication assumes classical triangle locality. The LHV-Net weight and gap estimates document where the conjecture came from.",
+      "nonvacuity": "The uniform local law gives score 1/16. The paper’s asymmetric squares law gives 1463/6400, supplying a separate local test with nonzero penalty.",
+      "quantifiers": "The proposition tests every four-output local joint law, including those that fail output or party permutation symmetry.",
+      "scope_and_credit": "Bäumer, Gitton, Kriváchy, Gisin and Renner gave the approximate bound in arXiv v1, §IV.B, p. 7, Eq. (10). The frozen manuscript explicitly fixes the printed decimals.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9dc836570ebd5e474394df8a40f95b147c9522273370a3499b1257db6592d9d9",
+  "repository": "lean4human/L4H-20261209-051418-1524-BaumerTriangleNetworkSquaredPenalty",
+  "reviewer_operation": "site-review-sV8gAhC_yB18BdlhhTEPJswukxVs0DnBcmuPKS-bIiA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed arXiv v1 Eq. (1) determines which three response kernels share each independent source, and their finite conditional masses make the integral a probability law. Every kernel on the unit square extends by clipping with the same probability law. The four labels, diagonal event, three equality classes, class means and squared deviations account for every term of Eq. (10). The phrase “should both hold for all local models” fixes the universal scope. The frozen text explicitly treats both displayed decimals as exact and credits their numerical origin to the five preprint authors.",
+  "source_digest": "b3d0535f514090b8212acef1df7d68c0a7b37ed14c7fa1e99f2b0d22c3306cdf",
+  "target_id": "proposition"
+}

@@ -9,5 +9,37 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-051418-1524-BaumerTriangleNetworkSquaredPenalty",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does every classical triangle-local joint distribution $p(a,b,c)$ with four outcomes per party satisfy Eq. (10) of Bäumer et al.?\n\n$$\ns_{111}(p)-5.211\\,\\Delta_2(p)\\le 0.316.\n$$\n\nThe authors proposed the inequality approximately from LHV-Net estimates $w^\\ast\\approx 0.161$ and $\\delta_{w^\\ast}\\approx 0.012$. This question takes the printed decimals $5.211$ and $0.316$ as exact constants.",
+          "title": "Bäumer et al.’s squared-penalty Bell inequality for the triangle network",
+          "value": "This would quantify how much all-equal outcome probability a classical triangle model can attain at a given squared deviation from symmetry. The bound would distinguish the ideal Elegant Joint Measurement distribution, whose squared penalty is zero and whose all-equal probability is 25/64."
+        },
+        "zh": {
+          "statement": "三角网络中每方有四种输出。任意经典三角局域联合分布 $p(a,b,c)$ 是否都满足 Bäumer 等人的式 (10)？\n\n$$\ns_{111}(p)-5.211\\,\\Delta_2(p)\\le 0.316.\n$$\n\n作者根据 LHV-Net 的数值估计 $w^\\ast\\approx 0.161$ 和 $\\delta_{w^\\ast}\\approx 0.012$ 提出了这一近似不等式。本题将原文印出的 $5.211$ 和 $0.316$ 作为精确常数。",
+          "title": "Bäumer 等人的三角网络平方惩罚 Bell 不等式",
+          "value": "该界会量化经典三角模型在给定平方偏差下能达到的三方输出全相同概率。理想的 Elegant Joint Measurement 分布的平方惩罚为零，三方输出全相同的概率为 25/64，因此该界可将其与经典三角局域分布区分开。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Elisa Bäumer",
+          "Victor Gitton",
+          "Tamás Kriváchy",
+          "Nicolas Gisin",
+          "Renato Renner"
+        ],
+        "locator": "arXiv:2405.08939v1, §IV.B, p. 7, Eq. (10) and the sentence ending “should both hold for all local models.” The definition of Δ_l is on pp. 6–7.",
+        "path": "README.md",
+        "prior_credit": "Bäumer, Gitton, Kriváchy, Gisin and Renner proposed the squared-penalty bound using LHV-Net estimates and compared it with explicit local strategies in Appendix D.2. They cite Wang et al. for experimental violations in the squared-penalty family over a range of weights. TrureTuring formally refuted the related absolute-value inequality in Eq. (9). The same witness satisfies Eq. (10).",
+        "revision": "9e4a162e444f425cfc2899ae5ac30ddf88a61a67",
+        "sha256": "b3d0535f514090b8212acef1df7d68c0a7b37ed14c7fa1e99f2b0d22c3306cdf"
+      },
+      "state": "preparing",
+      "target_digest": "02fb9ea48148edc6bcd7f07f8751dee12d87f2b598d08343ba99e0b9f9008f6f"
+    }
+  }
 }
